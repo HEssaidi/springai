@@ -31,4 +31,12 @@ public class AiController {
         String ask = aiService.askViaTool(question);
         return ask;
     }
+
+    @GetMapping("/askByMemory")
+    public String askByMemory(
+            @RequestParam String question,
+            @RequestParam String conversationId) {
+
+        return aiService.askByMemory(question, conversationId);
+    }
 }
